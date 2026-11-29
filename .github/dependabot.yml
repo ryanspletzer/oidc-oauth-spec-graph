@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Group all action bumps into one PR so multi-step actions stay in lockstep.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns:
+          - "*"

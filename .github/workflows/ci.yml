@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    name: Lint Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run markdownlint-cli2
+        run: npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"
+
+  workflows:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint
+        # Tag is documentation; the digest is what docker actually pulls.
+        # Refresh both together when bumping (Dependabot cannot see images
+        # inside run steps).
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
+
+  summary:
+    name: CI Summary
+    # The only check the protect-main ruleset requires, so jobs can be added
+    # or renamed without touching the ruleset.
+    runs-on: ubuntu-latest
+    needs: [markdown, workflows]
+    if: always()
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            case "$result" in
+              success | skipped) ;;
+              *)
+                echo "A required job ended with: $result"
+                exit 1
+                ;;
+            esac
+          done
+          echo "All required jobs passed."
