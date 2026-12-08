@@ -18,7 +18,12 @@ jobs:
           persist-credentials: false
 
       - name: Run markdownlint-cli2
-        run: npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"
+        run: |
+          # .npmrc holds the dependency cool-down; fail if this npm is too
+          # old to read it (min-release-age needs npm 11.10 or later).
+          npm --version
+          test "$(npm config get min-release-age)" = "3"
+          npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"
 
   workflows:
     name: Lint workflows
