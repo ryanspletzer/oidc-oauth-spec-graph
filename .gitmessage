@@ -1,0 +1,14 @@
+
+# <type>(<scope>): <subject>
+#   imperative, lower case, no trailing period, 72 characters at most
+#
+# Types: feat fix docs chore ci test refactor perf style build revert
+# Scope: optional area, for example (deps), (ci), (docs)
+# Breaking change: add ! before the colon and a BREAKING CHANGE: footer
+#
+# Body: why the change was made, wrapped at 72 characters.
+#   The diff already shows what changed.
+#
+# Footers: Fixes: #123 | Refs: #123 | BREAKING CHANGE: <what breaks>
+#
+# Use this template in a clone: git config commit.template .gitmessage
