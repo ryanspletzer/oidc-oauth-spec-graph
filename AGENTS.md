@@ -89,6 +89,18 @@ latest revision, and normative references so edges are wired correctly.
 Always verify dependency edges against the actual specification text rather
 than guessing (see the README Contributing section).
 
+## Checks
+
+CI (`.github/workflows/ci.yml`) runs markdownlint, actionlint, zizmor, typos,
+and a betterleaks scan of the git history.
+Run the last three locally with:
+
+```bash
+uvx --exclude-newer "3 days" zizmor@1.33.1 .github/   # workflow audit (.github/zizmor.yml)
+uvx --exclude-newer "3 days" typos@1.53.0             # spelling (.typos.toml)
+uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
+```
+
 ## Markdown conventions
 
 - All Markdown must pass `markdownlint-cli2`; fix issues, don't ask.

@@ -39,12 +39,62 @@ jobs:
         # inside run steps).
         run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
 
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # Pinned so a new uv release cannot change behaviour unasked.
+          version: "0.14.0"
+          # Nothing to key a cache on: this job fetches one pinned tool.
+          enable-cache: false
+
+      # actionlint checks the workflows are valid; zizmor checks they are safe.
+      - name: Run zizmor
+        run: uvx --exclude-newer "3 days" zizmor@1.33.1 .github/
+
+  spelling:
+    name: Check spelling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # Pinned so a new uv release cannot change behaviour unasked.
+          version: "0.14.0"
+          # Nothing to key a cache on: this job fetches one pinned tool.
+          enable-cache: false
+
+      - name: Run typos
+        run: uvx --exclude-newer "3 days" typos@1.53.0
+
+  secrets:
+    name: Scan history for secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # betterleaks reads every commit, not just the head.
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # Pinned so a new uv release cannot change behaviour unasked.
+          version: "0.14.0"
+          # Nothing to key a cache on: this job fetches one pinned tool.
+          enable-cache: false
+
+      # Every commit, not the working tree: a tree scan also reads ignored files.
+      - name: Run betterleaks
+        run: uvx --exclude-newer "3 days" --from betterleaks-cli@2.0.3 betterleaks git . --redact --no-banner
+
   summary:
     name: CI Summary
     # The only check the protect-main ruleset requires, so jobs can be added
     # or renamed without touching the ruleset.
     runs-on: ubuntu-latest
-    needs: [markdown, workflows]
+    needs: [markdown, workflows, spelling, secrets]
     if: always()
     steps:
       - name: Check job results

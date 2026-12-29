@@ -1,0 +1,12 @@
+# typos configuration.
+
+[files]
+# Generated and vendored files are not prose; spelling there is someone else's.
+extend-exclude = [
+    "*.lock",
+    "*.svg",
+]
+
+# A word typos misreads maps to itself, with a comment saying what it is.
+[default.extend-words]
+COSE = "COSE" # CBOR Object Signing and Encryption (RFC 8152)
