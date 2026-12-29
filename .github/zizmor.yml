@@ -1,0 +1,6 @@
+# zizmor configuration, placed at .github/zizmor.yml.
+rules:
+  dependabot-cooldown:
+    config:
+      # The house dependency cool-down is three days; zizmor's default asks for seven.
+      days: 3
