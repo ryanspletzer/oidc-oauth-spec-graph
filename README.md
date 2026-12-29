@@ -1,5 +1,7 @@
 # OpenID Connect and OAuth Specification Graph
 
+[![CI](https://github.com/ryanspletzer/oidc-oauth-spec-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/ryanspletzer/oidc-oauth-spec-graph/actions/workflows/ci.yml)
+
 This repository contains a visual representation of the relationships between OpenID Connect, OAuth 2.0, and related specifications including JWT (JSON Web Token) and JOSE (JSON Web Signature/Encryption) standards and more.
 
 ## Specification Graph
