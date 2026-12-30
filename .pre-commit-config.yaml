@@ -1,0 +1,59 @@
+# Git hooks for this repo, run by prek (https://prek.j178.dev) before each commit.
+# A clone runs none of them until `prek install --allow-missing-config` has
+# run in it once.
+# prek is the only thing to install: it fetches each tool below itself, on any OS.
+#
+# A failed hook stops the commit, and nothing skips it, so each one checks
+# something with no judgment in it: a broken file, a secret, or what CI rejects
+# anyway. Write a hook's failure message as the instruction for fixing it.
+
+minimum_prek_version: "0.6.2"
+
+# The three-day dependency cool-down, applied when prek builds a tool's environment.
+default_env:
+  UV_EXCLUDE_NEWER: "3 days"
+  NPM_CONFIG_MIN_RELEASE_AGE: "3"
+
+repos:
+  # Built into prek: nothing to download and no version to pin.
+  - repo: builtin
+    hooks:
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+      - id: check-yaml
+      - id: check-toml
+
+  # Each tool is pinned to the version CI runs; bump the two together.
+  - repo: local
+    hooks:
+      # The staged files only: CI scans the history, which the commit being
+      # made is not yet part of. A repo with a .betterleaksignore
+      # adds `--ignore-file .betterleaksignore` to the entry.
+      - id: betterleaks
+        name: betterleaks (staged files)
+        language: python
+        additional_dependencies: [betterleaks-cli==2.0.3]
+        entry: betterleaks fs --redact --no-banner
+
+      - id: typos
+        name: typos
+        language: python
+        additional_dependencies: [typos==1.53.0]
+        entry: typos
+        pass_filenames: false
+
+      - id: markdownlint-cli2
+        name: markdownlint-cli2
+        language: node
+        additional_dependencies: [markdownlint-cli2@0.24.2]
+        entry: markdownlint-cli2
+        types: [markdown]
+
+      - id: zizmor
+        name: zizmor
+        language: python
+        additional_dependencies: [zizmor==1.33.1]
+        entry: zizmor --no-progress .github/
+        files: ^\.github/
+        pass_filenames: false
