@@ -46,7 +46,7 @@ repos:
       - id: markdownlint-cli2
         name: markdownlint-cli2
         language: node
-        additional_dependencies: [markdownlint-cli2@0.24.2]
+        additional_dependencies: [markdownlint-cli2@0.25.0]
         entry: markdownlint-cli2
         types: [markdown]
 

@@ -23,7 +23,7 @@ jobs:
           # old to read it (min-release-age needs npm 11.10 or later).
           npm --version
           test "$(npm config get min-release-age)" = "3"
-          npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"
+          npx --yes markdownlint-cli2@0.25.0 "**/*.md" "#node_modules"
 
   workflows:
     name: Lint workflows
@@ -37,7 +37,7 @@ jobs:
         # Tag is documentation; the digest is what docker actually pulls.
         # Refresh both together when bumping (Dependabot cannot see images
         # inside run steps).
-        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
